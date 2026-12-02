@@ -13,4 +13,4 @@ A página pública fica no GitHub Pages. O Google Apps Script apresenta a cédul
 
 - O formulário de cadastro alimenta a lista de títulos. Títulos iguais, ignorando maiúsculas e espaços extras, aparecem uma vez.
 - O limite usa um identificador salvo pelo navegador. Em computadores compartilhados, use navegadores ou perfis separados. Esse limite não autentica a identidade de quem vota.
-- Para encerrar e divulgar a apuração, escolha `encerrarVotacao_` e clique em **Executar** no editor do Apps Script. A página mostra o vencedor ou informa o empate. Os votos ficam vinculados à grafia do título no momento em que são registrados.
+- Para encerrar e divulgar a apuração, abra **Project Settings → Script Properties** no Apps Script. Adicione a propriedade `encerrada` com o valor `sim` e salve. A página mostra o vencedor ou informa o empate. Os votos ficam vinculados à grafia do título no momento em que são registrados.

@@ -49,7 +49,7 @@ function registrarVoto(device, gameId) {
   }
 }
 
-// Selecione esta função e clique em Executar no editor para publicar a apuração.
+// Pode ser chamada por rotinas administrativas do próprio script.
 // Funções com sufixo _ não são acessíveis pelo navegador via google.script.run.
 function encerrarVotacao_() {
   const lock = LockService.getScriptLock();
