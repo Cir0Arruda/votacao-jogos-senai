@@ -5,7 +5,7 @@ A página pública fica no GitHub Pages. O Google Apps Script apresenta a cédul
 ## Publicação
 
 1. Publique `main` com a pasta `/docs` como origem do GitHub Pages.
-2. Crie um projeto do Google Apps Script na conta da planilha, copie `apps-script/Code.gs` e preencha `SHEET_ID` no editor do Google. O repositório usa um marcador para esse valor.
+2. Crie um projeto do Google Apps Script na conta da planilha. Nas configurações do projeto, habilite o arquivo de manifesto. Copie `apps-script/Code.gs` e `apps-script/appsscript.json` e preencha `SHEET_ID` no editor do Google. O manifesto habilita o serviço avançado do Sheets com permissão de leitura.
 3. Implante o script como aplicativo da Web, com execução como proprietário e acesso por qualquer pessoa. Autorize o acesso à planilha pela sua própria conta.
 4. Coloque a URL `/exec` da implantação em `docs/config.js` e publique a alteração no GitHub.
 

@@ -1,5 +1,5 @@
 const SHEET_ID = 'COLE_O_ID_DA_PLANILHA';
-const RESPONSE_TAB_ID = 1425221427;
+const TITLE_RANGE = "'Form Responses 1'!F1:F";
 const TITLE_HEADER = 'Título Provisório do Jogo';
 const SITE = 'https://cir0arruda.github.io/votacao-jogos-senai/';
 const VOTE_PREFIX = 'voto:';
@@ -66,16 +66,14 @@ function encerrarVotacao_() {
 }
 
 function inscritos_() {
-  const source = SpreadsheetApp.openById(SHEET_ID).getSheetById(RESPONSE_TAB_ID);
-  if (!source) throw new Error('A aba de respostas do Forms não foi localizada.');
-  const headers = source.getRange(1, 1, 1, source.getLastColumn()).getDisplayValues()[0];
-  const column = headers.indexOf(TITLE_HEADER) + 1;
-  if (!column) throw new Error('A coluna de títulos dos jogos não foi localizada.');
-  const lastRow = source.getLastRow();
-  if (lastRow < 2) return [];
+  const { values = [] } = Sheets.Spreadsheets.Values.get(
+    SHEET_ID, TITLE_RANGE, { valueRenderOption: 'FORMATTED_VALUE' }
+  );
+  const [header, ...rows] = values;
+  if (header?.[0] !== TITLE_HEADER) throw new Error('A coluna de títulos dos jogos não foi localizada.');
 
   const games = new Map();
-  for (const [value] of source.getRange(2, column, lastRow - 1, 1).getDisplayValues()) {
+  for (const [value = ''] of rows) {
     const title = value.normalize('NFKC').replace(/\s+/g, ' ').trim();
     if (!title) continue;
     const id = hash_(title.toLocaleLowerCase('pt-BR')).slice(0, 32);
