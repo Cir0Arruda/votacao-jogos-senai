@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vote no jogo da turma do SENAI e acompanhe a apuração.">
+  <title>Votação de jogos · SENAI</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="config.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <main class="site-shell">
+    <header class="hero">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Criação de jogos · SENAI</p>
+      <h1>Votação<br>de jogos<span>.</span></h1>
+      <p>Escolha o jogo da turma que deve ganhar.</p>
+    </header>
+    <section aria-label="Cédula de votação" class="vote-section">
+      <div class="panel" id="connection"><h2>Votação em preparação</h2><p>A cédula aparecerá aqui quando a integração com as inscrições estiver ativa.</p></div>
+      <iframe title="Cédula de votação" id="frame" hidden></iframe>
+      <a id="direct" class="direct-link" target="_blank" rel="noopener" hidden>Abrir cédula em outra aba ↗</a>
+    </section>
+    <footer>Mostra de jogos da turma</footer>
+  </main>
+</body>
+</html>

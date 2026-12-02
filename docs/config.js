@@ -1,0 +1,1 @@
+window.VOTACAO_URL = '';
